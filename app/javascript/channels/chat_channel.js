@@ -11,5 +11,10 @@ consumer.subscriptions.create("ChatChannel", {
 
   received(data) {
     // Called when there's incoming data on the websocket for this channel
+    $('#messages').append(data['message']);
+  },
+
+  sendMessage(message) {
+    this.perform('send_message', { message: message });
   }
 });
