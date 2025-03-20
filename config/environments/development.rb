@@ -76,5 +76,4 @@ Rails.application.configure do
   Bullet.add_footer = true
   Bullet.alert = true
   Bullet.console = true
-  Bullet.growl = true
 end
