@@ -1,3 +1,4 @@
+
 class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
@@ -8,4 +9,36 @@ class User < ApplicationRecord
   has_many :friends, through: :friendships
 
   has_one_attached :avatar
+
+  after_initialize :set_online_status
+
+
+  def set_online_status
+    if current_user
+      mark_online
+    else
+      mark_offline
+    end
+  end
+
+
+  def create_friendship(friend:, status:)
+    friendships.create(friend: User.find_by(email: friend), status: status)
+  end
+
+  private
+
+
+    def current_user
+      Thread.current[:current_user]
+    end
+
+    def mark_online
+      update(online_status: true)
+    end
+
+    def mark_offline
+      update(online_status: false)
+    end
+  
 end
