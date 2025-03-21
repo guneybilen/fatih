@@ -22,6 +22,7 @@ class User < ApplicationRecord
   end
 
 
+
   def create_friendship(friend:, status:)
     friendships.create(friend: User.find_by(email: friend), status: status)
   end
