@@ -1,20 +1,49 @@
-import consumer from "channels/consumer"
+import consumer from "./consumer";
 
-consumer.subscriptions.create("ChatChannel", {
-  connected() {
-    // Called when the subscription is ready for use on the server
-  },
+document.addEventListener("DOMContentLoaded", () => {
+  const chatForm = document.getElementById("chat-form");
 
-  disconnected() {
-    // Called when the subscription has been terminated by the server
-  },
+  chatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const messageInput = e.target.querySelector("input[name='message']");
+    const message = messageInput.value;
 
-  received(data) {
-    // Called when there's incoming data on the websocket for this channel
-    $('#messages').append(data['message']);
-  },
+    // Send message via ActionCable
+    chatChannel.sendMessage(message);
 
-  sendMessage(message) {
-    this.perform('send_message', { message: message });
-  }
+    // Clear input field
+    messageInput.value = "";
+  });
 });
+
+
+const chatChannel = consumer.subscriptions.create(
+  { channel: "ChatChannel", chat_id: 5 }, // Replace 5 with dynamic chat_id
+  {
+    received(data) {
+      // Update the chat UI with new messages
+      const chatBox = document.querySelector("#chat-box");
+      if (chatBox) {
+        chatBox.innerHTML += `<p><strong>${data.user}</strong>: ${data.message}</p>`;
+      }
+    },
+
+    unsubscribed() {
+      if (chatBox) {
+        chatBox.innerHTML += `<p><strong>Other participant already left.</strong></p>`;
+      }
+    },
+
+    connected() {
+      console.log("Connected to ChatChannel");
+    },
+
+    disconnected() {
+      console.log("Disconnected from ChatChannel");
+    },
+
+    sendMessage(message) {
+      this.perform("speak", { message: message });
+    }
+  }
+);

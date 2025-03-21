@@ -1,7 +1,10 @@
 <h1>Chat</h1>
 
-<form>
-  <%= image_tag user.avatar %>
-  <input type="text" id="messsage_input" />
-  <button id="messageSubmitButton">Submit</button>
-</form>
+<div id="chat-box">
+  <!-- Messages will appear here -->
+</div>
+
+<%= form_with url: '#', id: 'chat-form', local: false do %>
+  <%= text_field_tag :message, nil, placeholder: "Type your message..." %>
+  <%= submit_tag "Send" %>
+<% end %>

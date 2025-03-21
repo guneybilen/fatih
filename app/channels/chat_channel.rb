@@ -9,4 +9,19 @@ class ChatChannel < ApplicationCable::Channel
     Message.create(content: data['message'], user_id: current_user.id,
      chat_id: params[:chat_id])
   end
+
+  def speak(data)
+    message = Message.create!(
+      content: data['message'],
+      user_id: current_user.id,
+      chat_id: params[:chat_id]
+    )
+  
+    ActionCable.server.broadcast(
+      "chat_channel_#{params[:chat_id]}",
+      { user: current_user.name, message: message.content }
+    )
+  end
+  
+  
 end
