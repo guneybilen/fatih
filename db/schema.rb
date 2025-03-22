@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_21_053644) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_21_113852) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -56,13 +56,18 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_21_053644) do
     t.index ["chat_id"], name: "index_content_on_chat_id"
   end
 
+  create_table "friends", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_friends_on_user_id"
+  end
+
   create_table "friendships", force: :cascade do |t|
     t.integer "user_id", null: false
-    t.integer "friend_id", null: false
     t.string "status"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["friend_id"], name: "index_friendships_on_friend_id"
     t.index ["user_id"], name: "index_friendships_on_user_id"
   end
 
@@ -97,7 +102,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_21_053644) do
   add_foreign_key "chats", "friends"
   add_foreign_key "chats", "users"
   add_foreign_key "content", "chats"
-  add_foreign_key "friendships", "friends"
+  add_foreign_key "friends", "users"
   add_foreign_key "friendships", "users"
   add_foreign_key "messages", "chats"
   add_foreign_key "messages", "users"

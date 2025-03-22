@@ -1,10 +1,30 @@
 <h1>Chat</h1>
 
+
+
 <div id="chat-box">
-  <!-- Messages will appear here -->
+
+<% if @messages.present? %>
+  <% @messages.each do |message| %>
+    <div class="message">
+     <strong><%= message %>:</strong>
+      <%= message %>
+    </div>
+  <% end %>
+<% end %>
 </div>
 
 <%= form_with url: '#', id: 'chat-form', local: false do %>
   <%= text_field_tag :message, nil, placeholder: "Type your message..." %>
   <%= submit_tag "Send" %>
 <% end %>
+
+<ul id="online-friends">
+  <% if @online_friends.present? %>
+   <% @online_friends.each do |friend| %>
+      <li><%= link_to friend.email, chat_path(friend) %></li>
+    <% end %>
+  <% end %>
+</ul>
+
+<%= link_to "Sign Out", destroy_user_session_path, method: :delete %>

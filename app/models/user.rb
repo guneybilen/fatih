@@ -6,14 +6,16 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   has_many :friendships
-  has_many :friends, through: :friendships
+  has_many :friends #, through: :friendships
 
   has_one_attached :avatar
 
   after_initialize :set_online_status
 
+  after_find :set_online_status
 
   def set_online_status
+
     if current_user
       mark_online
     else
@@ -23,8 +25,8 @@ class User < ApplicationRecord
 
 
 
-  def create_friendship(friend:, status:)
-    friendships.create(friend: User.find_by(email: friend), status: status)
+  def create_friendship(friend_id:, status:)
+    Friendship.create(user_id: current_user.id, friend_id: User.find_by(email: friend), status: status)
   end
 
   private
